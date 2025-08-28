@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Time Zone Converter</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <h1>🔁 Time Zone Converter</h1>
+    <nav class="top-nav">
+      <a href="index.html" class="btn link">Dashboard</a>
+      <a href="all-timezones.html" class="btn link">All Timezones</a>
+      <a href="stopwatch.html" class="btn link">Stopwatch</a>
+    </nav>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label for="from-input">From:</label>
+      <input id="from-input" list="tz-dl-from" placeholder="e.g., EST, New York, America/New_York">
+      <datalist id="tz-dl-from"></datalist>
+    </div>
+    <div class="control">
+      <label for="to-input">To:</label>
+      <input id="to-input" list="tz-dl-to" placeholder="e.g., IST, Kolkata, Asia/Kolkata">
+      <datalist id="tz-dl-to"></datalist>
+    </div>
+    <div class="control">
+      <label for="datePick">Date (in From):</label>
+      <input id="datePick" type="date">
+    </div>
+    <div class="control">
+      <label class="switch">
+        <input type="checkbox" id="conv24h" />
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label"><strong>24‑hour</strong> format</span>
+    </div>
+    <div class="control">
+      <label for="stepSel">Step:</label>
+      <select id="stepSel"><option value="60">60 min</option><option value="30">30 min</option></select>
+    </div>
+    <div class="control">
+      <button id="swap" class="btn">Swap</button>
+      <button id="build" class="btn primary">Convert</button>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="note">Conversion for the selected date. Handles DST and odd offsets. Use 30‑min step for finer view. “Prev day/Next day” tells you if the converted time crosses the date boundary.</div>
+  </section>
+
+  <section id="convTableWrap" style="padding: 0 18px 18px;">
+    <table id="convTable" style="width:100%; border-collapse:collapse; background:var(--card); border:1px solid #1f2530; border-radius:12px; overflow:hidden;">
+      <thead>
+        <tr style="background:#162133;">
+          <th style="padding:10px; text-align:left;">From (<span id="fromLabel">—</span>)</th>
+          <th style="padding:10px; text-align:left;">To (<span id="toLabel">—</span>)</th>
+          <th style="padding:10px; text-align:left;">Offset</th>
+        </tr>
+      </thead>
+      <tbody id="convBody"></tbody>
+    </table>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

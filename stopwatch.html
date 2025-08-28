@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>⏱️ Stopwatch</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <h1>⏱️ Stopwatch</h1>
+    <nav class="top-nav">
+      <a href="index.html" class="btn link">Dashboard</a>
+      <a href="all-timezones.html" class="btn link">All Timezones</a>
+      <a href="converter.html" class="btn link">Converter</a>
+    </nav>
+  </header>
+
+  <section class="stopwatch">
+    <div id="display" class="stopwatch-display">00:00:00.000</div>
+    <div class="actions">
+      <button id="start" class="btn primary">Start</button>
+      <button id="lap" class="btn">Lap</button>
+      <button id="stop" class="btn danger">Stop</button>
+      <button id="reset" class="btn">Reset</button>
+    </div>
+    <div class="laps">
+      <h3>Laps</h3>
+      <ol id="laps"></ol>
+    </div>
+  </section>
+
+  <script src="stopwatch.js"></script>
+</body>
+</html>

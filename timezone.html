@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Time Zone — Detail</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <h1>🕰️ Time Zone Detail</h1>
+    <nav class="top-nav">
+      <a href="index.html" class="btn link">Dashboard</a>
+      <a href="all-timezones.html" class="btn link">All Timezones</a>
+      <a href="converter.html" class="btn link">Converter</a>
+      <a href="stopwatch.html" class="btn link">Stopwatch</a>
+    </nav>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label for="tz-input-detail">Choose time zone:</label>
+      <input id="tz-input-detail" list="tz-datalist-detail" placeholder="Type city/zone/abbr"/>
+      <datalist id="tz-datalist-detail"></datalist>
+    </div>
+    <div class="control switchers">
+      <label class="switch">
+        <input type="checkbox" id="formatToggle" />
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label"><strong>24‑hour</strong> format</span>
+
+      <label class="switch">
+        <input type="checkbox" id="secondsToggle" checked />
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label">Show <strong>seconds</strong></span>
+
+      <label for="viewMode">View:</label>
+      <select id="viewMode">
+        <option value="both">Analog + Digital</option>
+        <option value="analog">Analog only</option>
+        <option value="digital">Digital only</option>
+      </select>
+    </div>
+  </section>
+
+  <section id="detail" class="detail">
+    <div id="clock-detail" class="clock-card big" data-tz="">
+      <div class="clock-header">
+        <a id="clock-title" class="clock-title" href="#" target="_self"></a>
+        <div class="meta">
+          <span class="badge" id="abbr-label">—</span>
+          <span class="badge" id="offset-label">—</span>
+        </div>
+      </div>
+      <div class="analog">
+        <div class="dial">
+          <div class="hour hand"></div>
+          <div class="minute hand"></div>
+          <div class="second hand"></div>
+          <div class="center-cap"></div>
+          <ul class="ticks"></ul>
+          <ul class="numerals"></ul>
+        </div>
+      </div>
+      <div class="digital">
+        <span class="time" id="digital-time">--:--:--</span>
+        <span class="ampm" id="ampm">--</span>
+      </div>
+      <div class="date" id="date-label">—</div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

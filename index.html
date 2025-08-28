@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>World Clock — Multi‑Zone Analog & Digital</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <h1>🌍 World Clock</h1>
+    <nav class="top-nav">
+      <a href="all-timezones.html" class="btn link">All Timezones</a>
+      <a href="converter.html" class="btn link">Converter</a>
+      <a href="stopwatch.html" class="btn link">Stopwatch</a>
+    </nav>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label for="tz-input">Add clock:</label>
+      <input id="tz-input" list="tz-datalist" placeholder="Type city/zone/abbr e.g., Kolkata, IST, Europe/London"/>
+      <datalist id="tz-datalist"></datalist>
+      <button id="add-clock" class="btn primary">Add</button>
+    </div>
+    <div class="control switchers">
+      <label class="switch">
+        <input type="checkbox" id="formatToggle" />
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label"><strong>24‑hour</strong> format</span>
+
+      <label class="switch">
+        <input type="checkbox" id="secondsToggle" checked />
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label">Show <strong>seconds</strong></span>
+    </div>
+    <div class="control">
+      <label for="viewMode">View:</label>
+      <select id="viewMode">
+        <option value="both">Analog + Digital</option>
+        <option value="analog">Analog only</option>
+        <option value="digital">Digital only</option>
+      </select>
+    </div>
+  </section>
+
+  <section id="clock-grid" class="clock-grid">
+    <!-- Cards inserted by JS -->
+  </section>
+
+  <footer class="app-footer">
+    <p>Tip: Click a clock title to open a detailed page. Colors adapt by local time: morning = white, afternoon = yellow, night = dark.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

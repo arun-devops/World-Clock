@@ -1,0 +1,245 @@
+/* Modern styling with strong contrast and theme-aware colors */
+:root{
+  --bg:#0b0f14;
+  --card:#121823;
+  --text:#f1f6ff;
+  --muted:#b7c5db;
+  --brand:#62a8ff;
+  --accent:#ffd66e;
+  --danger:#ff6b6b;
+  --ok:#4ad295;
+
+  /* Hand colors (default/dark) */
+  --hand-hour:#eaeef6;
+  --hand-minute:#9fb0c7;
+  --hand-second:#ffbf3d;
+
+  --dial-stroke: rgba(255,255,255,0.18);
+  --tick:#6b7a94;
+  --tick-major:#d0def4;
+}
+
+*{ box-sizing: border-box; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+.app-header, .app-footer{
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #1f2530;
+}
+.app-footer{
+  border-top:1px solid #1f2530;
+  border-bottom:none;
+  color:var(--muted);
+}
+
+h1{ margin:0; font-size:24px; letter-spacing:.2px; text-shadow:0 1px 0 rgba(0,0,0,.35); }
+.top-nav{ display:flex; gap:10px; }
+.btn{
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid #2a3448;
+  background:#162133;
+  color:var(--text);
+  text-decoration:none;
+  cursor:pointer;
+}
+.btn.primary{ background:var(--brand); color:#0c1220; border-color:transparent; }
+.btn.link{ background:transparent; }
+.btn.danger{ background:var(--danger); border-color:transparent; color:#200;}
+
+.badge{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:2px 8px; border-radius:999px; font-size:12px;
+  background:#233147; color:#e7f0ff; border:1px solid #32405b;
+}
+
+.controls{
+  padding:14px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  align-items:center;
+  border-bottom:1px solid #1f2530;
+}
+.control{ display:flex; gap:10px; align-items:center; }
+.control.wide{ flex:1 1 320px; }
+.note{ color:var(--muted); }
+
+#tz-select, #tz-select-detail, .search, #viewMode{
+  padding:8px 12px;
+  border-radius:10px;
+  border:1px solid #2a3344;
+  background:#0d1219;
+  color:var(--text);
+  min-width:260px;
+}
+
+/* Switch */
+.switch{
+  position:relative;
+  display:inline-block;
+  width:50px; height:28px; margin-left:6px;
+}
+.switch input{ display:none; }
+.slider{
+  position:absolute; cursor:pointer; inset:0;
+  background:#2a3344; border-radius:14px; transition:.25s;
+}
+.slider:before{
+  content:""; position:absolute; height:22px; width:22px; left:3px; top:3px;
+  background:white; border-radius:50%; transition:.25s;
+}
+.switch input:checked + .slider{ background:var(--ok); }
+.switch input:checked + .slider:before{ transform: translateX(22px); }
+.switch-label{ color:var(--muted); margin-right:8px; }
+
+.clock-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap:16px;
+  padding:18px;
+}
+
+.clock-card{
+  background:var(--card);
+  border:1px solid #1f2530;
+  border-radius:18px;
+  padding:14px;
+  position:relative;
+  overflow:hidden;
+  transition: transform .12s ease;
+}
+.clock-card:hover{ transform: translateY(-2px); }
+.clock-card .clock-header{ display:block; padding-right:40px; }
+.clock-title{
+  font-weight:800; font-size:18px; color:var(--text); text-decoration:none;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+.meta{ display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+.meta .badge{ opacity:.95; }
+
+
+.digital{
+  display:flex; align-items:baseline; gap:10px;
+  font-variant-numeric: tabular-nums;
+}
+.digital .time{ font-size:32px; font-weight:800; letter-spacing:0.5px; }
+.digital .ampm{ color:var(--accent); font-weight:800; }
+.date{ color:var(--date-color, #dbe6ff); margin-top:6px; font-weight:600; }
+
+/* Analog clock */
+.analog{ margin-top:10px; display:flex; justify-content:center; align-items:center; }
+.dial{
+  width:200px; height:200px; border:6px solid var(--dial-stroke);
+  border-radius:50%; position:relative;
+  background: radial-gradient(120px at 50% 50%, rgba(255,255,255,0.06), transparent);
+}
+.hand{
+  position:absolute; left:50%; top:50%;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) rotate(0deg);
+  border-radius:6px;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.hand.hour{ width:10px; height:60px; background:var(--hand-hour); }
+.hand.minute{ width:6px; height:80px; background:var(--hand-minute); }
+.hand.second{ width:3px; height:90px; background:var(--hand-second); }
+.center-cap{
+  position:absolute; width:12px; height:12px; border-radius:50%; background:#eaeef6; left:50%; top:50%; transform:translate(-50%,-50%);
+  box-shadow:0 0 0 3px rgba(0,0,0,.45) inset;
+}
+.ticks{ list-style:none; padding:0; margin:0; position:absolute; inset:0; }
+.ticks li{ position:absolute; left:50%; top:8px; width:2px; height:10px; background:var(--tick);  }
+.ticks li.major{ height:18px; background:var(--tick-major); }
+
+/* Numerals */
+.numerals{ position:absolute; inset:0; list-style:none; margin:0; padding:0; }
+.numerals li{
+  position:absolute; left:50%; top:50%;
+  transform: translate(-50%,-50%);
+  width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+  color:var(--num-color, #eaf2ff);
+  font-weight:900; font-size:14px;
+  text-shadow: 0 0 2px rgba(0,0,0,.6), 0 1px 0 rgba(0,0,0,.45);
+}
+
+/* Big detail card */
+.clock-card.big .dial{ width:320px; height:320px; }
+.clock-card.big .hand.hour{ height:100px; }
+.clock-card.big .hand.minute{ height:130px; }
+.clock-card.big .hand.second{ height:145px; }
+.clock-card.big .digital .time{ font-size:44px; }
+.clock-card.big .numerals li{ font-size:18px; width:34px; height:34px; }
+
+/* Themes */
+.theme-morning{ background: linear-gradient(180deg, #fdfefe 0%, #f1f6fb 100%); color:#0e1320; --dial-stroke: rgba(0,0,0,.22); --tick:#38475f; --tick-major:#0e1320; --hand-hour:#0f172a; --hand-minute:#1d4ed8; --hand-second:#b45309; --num-color:#0b1222; }
+.theme-afternoon{ background: linear-gradient(180deg, #ffe17a 0%, #ffeeb3 100%); color:#1a1300; --dial-stroke: rgba(0,0,0,.28); --tick:#3b2e00; --tick-major:#0e0a00; --hand-hour:#0f172a; --hand-minute:#1d4ed8; --hand-second:#c2410c; --num-color:#0a0a0a; }
+.theme-night{ background: linear-gradient(180deg, #0a0a0a 0%, #10131a 100%); color:#dbe6ff; --dial-stroke: rgba(255,255,255,.14); --tick:#6b7a94; --tick-major:#d0def4; --hand-hour:#e2e8f0; --hand-minute:#93c5fd; --hand-second:#fbbf24; }
+.theme-morning .clock-title, .theme-afternoon .clock-title, .theme-night .clock-title{ color: inherit; }
+
+/* Visibility toggles for view modes */
+.hide-analog .analog{ display:none; }
+.hide-digital .digital{ display:none; }
+
+.tz-list{
+  padding:16px 18px;
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap:10px;
+}
+.tz-item{
+  background:var(--card);
+  border:1px solid #1f2530;
+  border-radius:14px;
+  padding:10px 12px;
+  cursor:pointer;
+}
+.tz-item .label{ font-weight:800; }
+.tz-item .small{ color:var(--muted); font-size:12px; }
+
+/* Detail header clarity */
+.detail .clock-title{ font-size:22px; }
+.detail .badge{ font-size:13px; }
+
+/* Plain 'X' remove icon (no button chrome) */
+.remove{
+  position:absolute; top:10px; right:10px;
+  background:transparent; border:none; box-shadow:none;
+  color:rgba(255,255,255,.9); font-size:22px; font-weight:900;
+  line-height:1; width:auto; height:auto; padding:0; cursor:pointer;
+  text-shadow:0 1px 0 rgba(0,0,0,.5);
+}
+.remove:hover{ color:#fff; }
+
+
+/* Strong date contrast per theme */
+.clock-card.theme-morning .date{ color:#0e1320; }
+.clock-card.theme-afternoon .date{ color:#1a1300; }
+.clock-card.theme-night .date{ color:#eaf2ff; }
+
+.clock-card.theme-morning .numerals li,
+.clock-card.theme-afternoon .numerals li{
+  color:#0b1222;
+  text-shadow:0 1px 0 rgba(255,255,255,.5), 0 0 2px rgba(0,0,0,.55);
+}
+
+/* Floating abbreviation pill (e.g., EDT/IST) */
+.abbr-pill{
+  position:absolute; top:10px; right:38px;
+  background:#243247; color:#e9f0ff; border:1px solid #33455f;
+  border-radius:999px; padding:4px 10px; font-weight:700; font-size:13px;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.clock-card.big .abbr-pill{ top:14px; right:46px; font-size:14px; padding:6px 12px; }
+
+.daytag{ display:inline-block; margin-left:6px; padding:2px 6px; border-radius:999px; font-size:11px; font-weight:700; }
+.daytag.prev{ background:#3b1e1e; color:#ffd9d9; border:1px solid #5a2a2a; }
+.daytag.next{ background:#0f2c1d; color:#c7ffea; border:1px solid #1f4f38; }
